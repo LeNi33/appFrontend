@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F1F8E9"
+    android:padding="16dp">
+
+    <!-- CAMBIO: Usamos LinearLayout vertical para evitar superposiciones -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="32dp">
+
+        <TextView
+            android:id="@+id/tvTitleAdd"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Registrar Nueva Unidad"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="#2E7D32"
+            android:layout_marginBottom="24dp"/>
+
+        <!-- FOTO -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardFoto"
+            android:layout_width="160dp"
+            android:layout_height="160dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="6dp"
+            android:layout_gravity="center_horizontal">
+
+            <ImageView
+                android:id="@+id/ivPlantaFoto"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@android:drawable/ic_menu_camera"
+                android:scaleType="centerCrop"
+                android:background="#E0E0E0"
+                android:padding="40dp"
+                app:tint="#757575"/>
+        </androidx.cardview.widget.CardView>
+
+        <!-- BOTONES FOTO -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="24dp">
+
+            <Button
+                android:id="@+id/btnTomarFoto"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📷 Cámara"
+                android:backgroundTint="#4BA34A"
+                android:layout_marginEnd="8dp"/>
+
+            <Button
+                android:id="@+id/btnGaleria"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🖼️ Galería"
+                android:backgroundTint="#795548"
+                android:layout_marginStart="8dp"/>
+        </LinearLayout>
+
+        <!-- BUSCADOR -->
+        <TextView
+            android:text="Identificación de Especie"
+            android:textStyle="bold"
+            android:textColor="#5D4037"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="8dp">
+
+            <EditText
+                android:id="@+id/etNombre"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:layout_weight="1"
+                android:hint="Ej: Poto, Cactus..."
+                android:background="@android:drawable/editbox_background"
+                android:paddingHorizontal="12dp"
+                android:inputType="textCapSentences"/>
+
+            <ImageButton
+                android:id="@+id/btnBuscarAlmanaque"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:src="@android:drawable/ic_menu_search"
+                android:backgroundTint="#8E24AA"
+                android:contentDescription="Buscar"
+                android:tint="#FFFFFF"
+                android:layout_marginStart="8dp"/>
+        </LinearLayout>
+
+        <TextView
+            android:text="👆 Toca la lupa para autocompletar datos"
+            android:textSize="10sp"
+            android:textColor="#757575"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <!-- TARJETA CONSEJO (Ahora empujará lo de abajo correctamente) -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardConsejo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="16dp"
+            app:cardBackgroundColor="#FFF9C4"
+            app:cardCornerRadius="8dp"
+            app:contentPadding="12dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="💡"
+                    android:textSize="24sp"
+                    android:layout_marginEnd="12dp"/>
+                <TextView
+                    android:id="@+id/tvConsejoAlmanaque"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Info..."
+                    android:textColor="#F57F17"
+                    android:textStyle="italic"/>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- RESTO DE CAMPOS -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilApodo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Apodo (Ej: El Destructor)"
+            app:boxBackgroundColor="#FFFFFF"
+            android:layout_marginTop="8dp">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etApodo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            android:text="Zona de despliegue"
+            android:textColor="#5D4037"
+            android:textStyle="bold"
+            android:layout_marginTop="16dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <Spinner
+            android:id="@+id/spinnerUbicacion"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_button_pvz"
+            android:backgroundTint="#FFFFFF"
+            android:layout_marginTop="8dp" />
+
+        <TextView
+            android:text="Requerimiento Solar"
+            android:textColor="#5D4037"
+            android:textStyle="bold"
+            android:layout_marginTop="16dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <RadioGroup
+            android:id="@+id/rgLuz"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <RadioButton
+                android:id="@+id/rbSol"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Mucho Sol"
+                android:layout_weight="1"/>
+            <RadioButton
+                android:id="@+id/rbSombra"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Sombra"
+                android:layout_weight="1"/>
+        </RadioGroup>
+
+        <CheckBox
+            android:id="@+id/cbToxica"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="¡Peligro! Es tóxica"
+            android:textColor="#D32F2F"
+            android:textStyle="bold"
+            android:layout_marginTop="8dp"/>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnGuardar"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="¡PLANTAR AHORA!"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:background="@drawable/bg_button_pvz"
+            android:layout_marginTop="24dp"/>
+
+    </LinearLayout>
+</ScrollView>
